@@ -5,7 +5,7 @@ SetStoreCapsLockMode false   ; Send가 (낡은 상태로 판단해) CapsLock을 
 CoordMode "Caret", "Screen"
 
 APP_NAME := "CapsHan"
-APP_VERSION := "1.0.1"
+APP_VERSION := "1.0.2"
 ;@Ahk2Exe-Let U_version = %A_PriorLine~U)^(.+"){1}(.+)".*$~$2%
 ;@Ahk2Exe-SetVersion %U_version%
 ;@Ahk2Exe-SetName CapsHan
@@ -148,7 +148,7 @@ RefreshStartupShortcut() {
 
 ; ============== 키 동작 ==============
 ; CapsLock: 누르는 순간 한/영 전환(+CapsLock 해제) → 떼기 전에 친 다음 글자부터 바로 반영
-;           다른 키 입력 없이 HOLD_MS 이상 누르고 있으면 CapsLock 토글 (켤 때는 영문 모드로, 끌 때는 원래 모드로)
+;           다른 키 입력 없이 HOLD_MS 이상 누르고 있으면 전환을 되돌리고 CapsLock 토글
 *CapsLock:: {
     global HOLD_MS, OSD_ENABLED
     ; CapsLock을 누른 채 다른 키를 치면(빠른 타이핑 롤오버) 길게 누름으로 보지 않음
@@ -175,18 +175,12 @@ RefreshStartupShortcut() {
     if released
         return
     if !typed {
-        ; 길게 누름 → CapsLock 토글
+        ; 길게 누름 → 한/영 전환 되돌리고 CapsLock 토글
         SetTimer ShowImeOsd, 0
         HideOsd()
-        if capsWas {
-            Send "{vk15}"                 ; CapsLock 끄기: 한/영 전환을 되돌려 원래 모드로
-        } else {
-            ; CapsLock 켜기: 한국어 IME는 한글 모드에서 CapsLock을 켜도 대문자가 입력되지 않으므로
-            ; 맥처럼 영문 모드에서 켬 (한글이었다면 영문으로 바뀐 채 유지, 상태를 모르면 되돌림)
-            if (IsKoreanMode() != 0)
-                Send "{vk15}"
+        Send "{vk15}"
+        if !capsWas                       ; 위에서 이미 껐으므로 원래 꺼져 있던 경우만 켬
             Send "{Blind}{CapsLock}"
-        }
     }
     KeyWait "CapsLock"                    ; 떼기 전까지 대기 (자동 반복으로 재발동 방지)
 }
