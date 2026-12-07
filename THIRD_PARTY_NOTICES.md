@@ -14,7 +14,7 @@
 - 사용한 바이너리: <https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.33> 의 `AutoHotkey_2.0.33.zip`
   (SHA-256 `6764462eef507850500c372453841512da503d9bfdabe0130f8fb6ddc8af6b49`)
 
-exe에 들어간 스크립트의 소스는 이 저장소에 있습니다. 같은 exe는 [`scripts/build.ps1`](scripts/build.ps1)로 다시 만들 수 있습니다.
+exe에 들어간 스크립트의 소스는 이 저장소에 있고, [`scripts/build.ps1`](scripts/build.ps1)로 같은 런타임과 컴파일러를 써서 다시 빌드할 수 있습니다. 빌드 환경에 따라 결과 파일이 비트 단위로 똑같지는 않을 수 있습니다.
 
 ## 빌드 도구 (배포물에는 포함되지 않음)
 
