@@ -3,7 +3,7 @@
 맥북처럼 **CapsLock으로 한/영을 전환**하는 Windows용 작은 상주 프로그램입니다.
 
 - **짧게 누르기**: 한/영 전환. 키를 **누르는 순간** 바뀌므로 CapsLock을 떼기 전에 친 다음 글자부터 바로 새 언어로 입력됩니다.
-- **길게 누르기**(기본 0.25초, 그동안 다른 키 입력 없음): 원래 CapsLock(대문자 고정) 켜기/끄기
+- **길게 누르기**(기본 0.25초, 그동안 다른 키 입력 없음): 원래 CapsLock(대문자 고정) 켜기/끄기. 켤 때는 맥처럼 영문 모드로 바뀌어 대문자가 입력됩니다. Windows 한국어 IME는 한글 모드에서 CapsLock을 켜도 대문자를 입력하지 않기 때문입니다.
 - 한/영을 바꾸면 켜져 있던 CapsLock은 자동으로 꺼집니다(맥과 같음).
 - 바뀐 상태를 텍스트 커서 옆에 `한` / `A`로 잠깐 표시합니다. 끌 수 있습니다.
 - 원래 한/영 키(오른쪽 Alt 등)는 그대로 동작하고, 누르면 같은 표시가 뜹니다.
@@ -55,7 +55,7 @@ OsdMs=900       ; 표시 유지 시간(ms) (100~10000)
 ## 동작 방식
 
 - CapsLock을 누르는 순간 CapsLock 입력을 가로채고 한/영 키를 대신 보냅니다.
-- 다른 키 입력 없이 `HoldMs` 넘게 누르고 있으면 방금 한 전환을 되돌리고 CapsLock을 토글합니다.
+- 다른 키 입력 없이 `HoldMs` 넘게 누르고 있으면 CapsLock을 토글합니다. 켤 때는 영문 모드로 두고(한글이었다면 영문 유지), 끌 때는 방금 한 전환을 되돌려 원래 모드로 돌아갑니다.
 - 누르고 있는 동안 다른 키를 치면(빠른 타이핑) 짧게 누른 것으로 봅니다.
 - 한/영 상태는 포커스된 컨트롤의 IME 창에 `WM_IME_CONTROL`로 물어서 읽습니다.
 
@@ -84,7 +84,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 **CapsHan** makes CapsLock switch between Korean and English on Windows, like on a Mac.
 
 - **Tap** CapsLock: toggle Korean/English. The switch happens on key-down, so fast typing right after the tap goes into the new language.
-- **Hold** CapsLock (default 250 ms, with no other key pressed): toggle real Caps Lock.
+- **Hold** CapsLock (default 250 ms, with no other key pressed): toggle real Caps Lock. Turning it on switches to English so capitals are typed, as on a Mac (the Windows Korean IME does not type capitals in Hangul mode).
 - Switching the input language turns Caps Lock off.
 - A small `한` / `A` indicator appears next to the text cursor. It can be turned off.
 
