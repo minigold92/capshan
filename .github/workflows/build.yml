@@ -8,13 +8,15 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Build
         shell: pwsh
@@ -27,16 +29,33 @@ jobs:
           $v = Get-Content dist/VERSION -Raw
           if ("v$v" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} != source version v$v" }
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: CapsHan
+          if-no-files-found: error
           path: |
             dist/CapsHan.exe
             dist/SHA256SUMS.txt
+            dist/LICENSE.txt
+            dist/THIRD_PARTY_NOTICES.md
+            dist/AutoHotkey-GPL-2.0.txt
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: CapsHan
+          path: dist
 
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/')
-        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist/CapsHan.exe dist/SHA256SUMS.txt --title "CapsHan ${{ github.ref_name }}" --generate-notes
+        run: >
+          gh release create "${{ github.ref_name }}" -R "${{ github.repository }}"
+          --title "CapsHan ${{ github.ref_name }}" --generate-notes
+          dist/CapsHan.exe dist/SHA256SUMS.txt dist/LICENSE.txt dist/THIRD_PARTY_NOTICES.md dist/AutoHotkey-GPL-2.0.txt

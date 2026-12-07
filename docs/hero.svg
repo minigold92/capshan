@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E9EDF2"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1F2328" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="248" rx="18" fill="#F6F8FA" stroke="#D0D7DE"/>
+
+  <!-- 짧게 누르기 -->
+  <g transform="translate(36 34)">
+    <text x="0" y="0" font-size="15" font-weight="700" fill="#1F2328">짧게 누르기</text>
+    <text x="0" y="22" font-size="13" fill="#57606A">누르는 순간 한/영 전환</text>
+
+    <g transform="translate(0 52)" filter="url(#shadow)">
+      <rect width="150" height="74" rx="12" fill="url(#key)" stroke="#C4CBD3"/>
+      <circle cx="18" cy="18" r="4" fill="#D0D7DE"/>
+      <text x="75" y="47" font-size="17" font-weight="600" fill="#1F2328" text-anchor="middle">Caps Lock</text>
+    </g>
+
+    <line x1="164" y1="89" x2="206" y2="89" stroke="#8C959F" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <g transform="translate(218 52)">
+      <rect width="146" height="74" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+      <text x="16" y="44" font-size="20" fill="#1F2328">안녕 h</text>
+      <rect x="78" y="25" width="2" height="26" fill="#0969DA"/>
+      <g transform="translate(71 60)" filter="url(#shadow)">
+        <rect width="34" height="30" rx="6" fill="#1E1E1E" opacity="0.92"/>
+        <text x="17" y="21" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">A</text>
+      </g>
+    </g>
+
+    <text x="0" y="188" font-size="12.5" fill="#57606A">떼기 전에 친 글자부터 바로 새 언어로 입력</text>
+  </g>
+
+  <line x1="420" y1="34" x2="420" y2="216" stroke="#D0D7DE" stroke-dasharray="4 5"/>
+
+  <!-- 길게 누르기 -->
+  <g transform="translate(456 34)">
+    <text x="0" y="0" font-size="15" font-weight="700" fill="#1F2328">길게 누르기</text>
+    <text x="0" y="22" font-size="13" fill="#57606A">원래 CapsLock (대문자 고정)</text>
+
+    <g transform="translate(0 52)" filter="url(#shadow)">
+      <rect width="150" height="74" rx="12" fill="url(#key)" stroke="#C4CBD3"/>
+      <circle cx="18" cy="18" r="4" fill="#2DA44E"/>
+      <circle cx="18" cy="18" r="7" fill="#2DA44E" opacity="0.25"/>
+      <text x="75" y="47" font-size="17" font-weight="600" fill="#1F2328" text-anchor="middle">Caps Lock</text>
+    </g>
+    <text x="75" y="146" font-size="11.5" fill="#8C959F" text-anchor="middle">0.25초 이상</text>
+
+    <line x1="164" y1="89" x2="206" y2="89" stroke="#8C959F" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <g transform="translate(218 52)">
+      <rect width="130" height="74" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+      <text x="16" y="44" font-size="20" fill="#1F2328">ABC</text>
+      <rect x="59" y="25" width="2" height="26" fill="#0969DA"/>
+    </g>
+
+    <text x="0" y="188" font-size="12.5" fill="#57606A">한/영 상태는 그대로, 한/영을 바꾸면 자동 해제</text>
+  </g>
+</svg>

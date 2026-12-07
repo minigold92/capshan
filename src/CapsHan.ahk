@@ -5,12 +5,12 @@ SetStoreCapsLockMode false   ; Send가 (낡은 상태로 판단해) CapsLock을 
 CoordMode "Caret", "Screen"
 
 APP_NAME := "CapsHan"
-APP_VERSION := "1.0.2"
+APP_VERSION := "1.0.3"
 ;@Ahk2Exe-Let U_version = %A_PriorLine~U)^(.+"){1}(.+)".*$~$2%
 ;@Ahk2Exe-SetVersion %U_version%
 ;@Ahk2Exe-SetName CapsHan
 ;@Ahk2Exe-SetDescription CapsHan - CapsLock 한/영 전환
-;@Ahk2Exe-SetCopyright Copyright (c) 2026 minigold92 - MIT License
+;@Ahk2Exe-SetCopyright Copyright (c) 2026 minigold92. CapsHan: MIT / AutoHotkey runtime: GPL-2.0
 ;@Ahk2Exe-SetOrigFilename CapsHan.exe
 APP_URL := "https://github.com/minigold92/capshan"
 
@@ -107,6 +107,7 @@ ToggleOsd(name, pos, menu) {
         menu.Check(name)
     else {
         menu.Uncheck(name)
+        SetTimer ShowImeOsd, 0            ; 이미 예약된 표시도 취소
         HideOsd()
     }
 }
@@ -233,7 +234,10 @@ IsKoreanMode(timeoutMs := 200) {
 ; ============== OSD ==============
 ShowImeOsd() {
     global OSD_SHOWN
-    txt := IsKoreanMode() = 1 ? "한" : "A"
+    ko := IsKoreanMode()
+    if (ko = -1)                          ; 상태를 알 수 없으면 추측해서 표시하지 않음
+        return
+    txt := ko ? "한" : "A"
     if (txt != OSD_SHOWN)                 ; 예측이 맞았으면 다시 그리지 않음
         ShowOsd(txt)
 }
